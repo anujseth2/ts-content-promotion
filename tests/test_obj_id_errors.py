@@ -119,14 +119,14 @@ def test_duplicate_error_names_the_holder_when_it_can_be_found():
         def _update_obj_id_once(self, mappings): return _Resp(500, _REAL_DUP)
         def find_holder_of_obj_id(self, obj_id, types=None):
             return {"id": "605b4cc0", "name": "ORDERS", "type": "LOGICAL_TABLE",
-                    "obj_id": obj_id, "author": "misha.beek@thoughtspot.com"}
+                    "obj_id": obj_id, "author": "author@example.com"}
     try:
         _C().update_obj_ids([{"identifier": "g", "new_obj_id": "orders"}])
         assert False, "must raise"
     except RuntimeError as e:
         msg = str(e)
     assert "**ORDERS**" in msg and "605b4cc0" in msg
-    assert "misha.beek@thoughtspot.com" in msg
+    assert "author@example.com" in msg
     assert "sharing a NAME" in msg, "point at the usual cause"
     assert "per org" in msg and "per cluster" not in msg, \
         "VERIFIED per-org on a live test cluster 2026-09-22, not per-cluster"
